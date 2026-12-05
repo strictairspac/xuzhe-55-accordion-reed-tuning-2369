@@ -23,7 +23,10 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
     <div class="overview-grid">
       <section class="panel"><h2>今日工作</h2><p>{{ meta.scenario }}</p><ol class="inline-list"><li v-for="step in meta.playbook.slice(0, 3)" :key="step">{{ step }}</li></ol></section>
       <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证</p>
-        <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
+        <div class="actions">
+          <RouterLink class="app-link" to="/merge">两台测频台离线包合并 →</RouterLink>
+          <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
+        </div>
       </section>
     </div>
   </main>

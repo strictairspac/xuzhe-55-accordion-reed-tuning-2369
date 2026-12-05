@@ -22,7 +22,9 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test test/merge.test.ts",
+    "test:merge": "node --experimental-strip-types --test test/merge.test.ts"
   },
   "engines": {
     "node": "22.23.4"
